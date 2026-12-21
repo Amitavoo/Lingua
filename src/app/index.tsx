@@ -1,98 +1,109 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { images } from "@/constants/images";
+import { colors, shadows, spacing } from "@/theme";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Index() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingHorizontal: spacing.lg,
+          paddingTop: spacing.md,
+          paddingBottom: spacing.xl,
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Top status pills */}
+        <View className="flex-row items-center justify-between">
+          <View className="duo-badge duo-badge--primary">
+            <Image
+              source={images.streakFire}
+              className="h-4 w-4"
+              resizeMode="contain"
+            />
+            <Text className="duo-badge__text text-primary-dark">7 Day Streak</Text>
+          </View>
+
+          <View className="duo-badge duo-badge--secondary">
+            <Image
+              source={images.treasure}
+              className="h-4 w-4"
+              resizeMode="contain"
+            />
+            <Text className="duo-badge__text text-secondary-dark">350 XP</Text>
+          </View>
+        </View>
+
+        {/* Hero mascot & welcome copy */}
+        <View className="my-6 items-center">
+          <View className="mb-4 h-52 w-52 items-center justify-center rounded-full bg-primary-light">
+            <Image
+              source={images.mascotWelcome}
+              className="h-48 w-48"
+              resizeMode="contain"
+            />
+          </View>
+
+          <Text className="duo-heading text-center">
+            Lingua
+          </Text>
+          <Text className="duo-body mt-2 max-w-[300px] text-center">
+            Bite-sized video, voice, and chat lessons tailored to your daily pace.
+          </Text>
+        </View>
+
+        {/* Lesson preview card */}
+        <View className="duo-card mb-6" style={shadows.card}>
+          <View className="mb-3 flex-row items-center justify-between">
+            <View className="flex-row items-center gap-3">
+              <View className="h-11 w-11 items-center justify-center rounded-xl bg-secondary-light">
+                <Image
+                  source={images.earth}
+                  className="h-7 w-7"
+                  resizeMode="contain"
+                />
+              </View>
+              <View>
+                <Text className="duo-title">Daily Goal</Text>
+                <Text className="duo-caption">Unit 1 · Everyday Greetings</Text>
+              </View>
+            </View>
+
+            <View className="duo-badge duo-badge--success">
+              <Text className="duo-badge__text text-success-dark">65%</Text>
+            </View>
+          </View>
+
+          <View className="duo-progress__track">
+            <View className="duo-progress__fill w-[65%]" />
+          </View>
+        </View>
+
+        {/* Action buttons */}
+        <View className="gap-3">
+          <TouchableOpacity
+            activeOpacity={0.85}
+            className="duo-btn duo-btn--primary"
+            style={shadows.button}
+          >
+            <Text className="duo-btn__label duo-btn__label--inverse">
+              GET STARTED
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.85}
+            className="duo-btn duo-btn--outline"
+          >
+            <Text className="duo-btn__label duo-btn__label--primary">
+              I ALREADY HAVE AN ACCOUNT
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});

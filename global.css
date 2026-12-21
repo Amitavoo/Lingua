@@ -1,0 +1,146 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+  --color-primary: #ff7a00;
+  --color-primary-dark: #d96000;
+  --color-primary-light: #fff1e0;
+
+  --color-secondary: #6c4ce0;
+  --color-secondary-dark: #5135b8;
+  --color-secondary-light: #efeafe;
+
+  --color-success: #58cc02;
+  --color-success-dark: #46a302;
+  --color-success-light: #e9f9db;
+
+  --color-warning: #ffc800;
+  --color-warning-dark: #e0a800;
+  --color-warning-light: #fff8d6;
+
+  --color-danger: #ff4b4b;
+  --color-danger-dark: #d92d2d;
+  --color-danger-light: #ffe5e5;
+
+  --color-background: #f8f6f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1eee9;
+
+  --color-ink: #1f242d;
+  --color-ink-secondary: #4b5563;
+  --color-ink-muted: #6b7280;
+
+  --color-border: #e5e0d8;
+  --color-border-strong: #d1c9be;
+
+  --font-sans: "Poppins-Regular";
+  --font-poppins: "Poppins-Regular";
+  --font-poppins-medium: "Poppins-Medium";
+  --font-poppins-semibold: "Poppins-SemiBold";
+  --font-poppins-bold: "Poppins-Bold";
+}
+
+@layer components {
+  .duo-screen {
+    @apply flex-1 bg-background px-5;
+  }
+
+  .duo-card {
+    @apply rounded-2xl border-2 border-border bg-surface p-4;
+  }
+
+  .duo-card--muted {
+    @apply border-border bg-surface-muted;
+  }
+
+  .duo-card--primary {
+    @apply border-primary bg-primary-light;
+  }
+
+  .duo-card--secondary {
+    @apply border-secondary bg-secondary-light;
+  }
+
+  .duo-btn {
+    @apply w-full items-center justify-center rounded-2xl border-b-4 px-5 py-3.5;
+  }
+
+  .duo-btn--primary {
+    @apply border-primary-dark bg-primary;
+  }
+
+  .duo-btn--secondary {
+    @apply border-secondary-dark bg-secondary;
+  }
+
+  .duo-btn--outline {
+    @apply border-2 border-b-4 border-border-strong bg-surface;
+  }
+
+  .duo-btn__label {
+    @apply font-poppins-bold text-base tracking-wide;
+  }
+
+  .duo-btn__label--inverse {
+    @apply text-white;
+  }
+
+  .duo-btn__label--primary {
+    @apply text-primary;
+  }
+
+  .duo-btn__label--ink {
+    @apply text-ink;
+  }
+
+  .duo-badge {
+    @apply flex-row items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5;
+  }
+
+  .duo-badge--primary {
+    @apply border-primary bg-primary-light;
+  }
+
+  .duo-badge--secondary {
+    @apply border-secondary bg-secondary-light;
+  }
+
+  .duo-badge--success {
+    @apply border-success bg-success-light;
+  }
+
+  .duo-badge__text {
+    @apply font-poppins-semibold text-xs text-ink;
+  }
+
+  .duo-progress__track {
+    @apply h-3.5 w-full overflow-hidden rounded-full bg-surface-muted;
+  }
+
+  .duo-progress__fill {
+    @apply h-full rounded-full bg-success;
+  }
+
+  .duo-heading {
+    @apply font-poppins-bold text-3xl leading-9 text-ink;
+  }
+
+  .duo-title {
+    @apply font-poppins-bold text-xl leading-7 text-ink;
+  }
+
+  .duo-subtitle {
+    @apply font-poppins-semibold text-base leading-6 text-ink-secondary;
+  }
+
+  .duo-body {
+    @apply font-poppins text-sm leading-5 text-ink-muted;
+  }
+
+  .duo-caption {
+    @apply font-poppins-medium text-xs leading-4 text-ink-muted;
+  }
+}
