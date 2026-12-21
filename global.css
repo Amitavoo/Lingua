@@ -43,104 +43,102 @@
   --font-poppins-bold: "Poppins-Bold";
 }
 
-@layer components {
-  .duo-screen {
-    @apply flex-1 bg-background px-5;
-  }
+@utility duo-screen {
+  @apply flex-1 bg-background px-5;
+}
 
-  .duo-card {
-    @apply rounded-2xl border-2 border-border bg-surface p-4;
-  }
+@utility duo-card {
+  @apply rounded-2xl border-2 border-border bg-surface p-4;
+}
 
-  .duo-card--muted {
-    @apply border-border bg-surface-muted;
-  }
+@utility duo-card--muted {
+  @apply border-border bg-surface-muted;
+}
 
-  .duo-card--primary {
-    @apply border-primary bg-primary-light;
-  }
+@utility duo-card--primary {
+  @apply border-primary bg-primary-light;
+}
 
-  .duo-card--secondary {
-    @apply border-secondary bg-secondary-light;
-  }
+@utility duo-card--secondary {
+  @apply border-secondary bg-secondary-light;
+}
 
-  .duo-btn {
-    @apply w-full items-center justify-center rounded-2xl border-b-4 px-5 py-3.5;
-  }
+@utility duo-btn {
+  @apply w-full items-center justify-center rounded-2xl border-b-4 px-5 py-3.5;
+}
 
-  .duo-btn--primary {
-    @apply border-primary-dark bg-primary;
-  }
+@utility duo-btn--primary {
+  @apply border-primary-dark bg-primary;
+}
 
-  .duo-btn--secondary {
-    @apply border-secondary-dark bg-secondary;
-  }
+@utility duo-btn--secondary {
+  @apply border-secondary-dark bg-secondary;
+}
 
-  .duo-btn--outline {
-    @apply border-2 border-b-4 border-border-strong bg-surface;
-  }
+@utility duo-btn--outline {
+  @apply border-2 border-b-4 border-border-strong bg-surface;
+}
 
-  .duo-btn__label {
-    @apply font-poppins-bold text-base tracking-wide;
-  }
+@utility duo-btn__label {
+  @apply font-poppins-bold text-base tracking-wide;
+}
 
-  .duo-btn__label--inverse {
-    @apply text-white;
-  }
+@utility duo-btn__label--inverse {
+  @apply text-white;
+}
 
-  .duo-btn__label--primary {
-    @apply text-primary;
-  }
+@utility duo-btn__label--primary {
+  @apply text-primary;
+}
 
-  .duo-btn__label--ink {
-    @apply text-ink;
-  }
+@utility duo-btn__label--ink {
+  @apply text-ink;
+}
 
-  .duo-badge {
-    @apply flex-row items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5;
-  }
+@utility duo-badge {
+  @apply flex-row items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5;
+}
 
-  .duo-badge--primary {
-    @apply border-primary bg-primary-light;
-  }
+@utility duo-badge--primary {
+  @apply border-primary bg-primary-light;
+}
 
-  .duo-badge--secondary {
-    @apply border-secondary bg-secondary-light;
-  }
+@utility duo-badge--secondary {
+  @apply border-secondary bg-secondary-light;
+}
 
-  .duo-badge--success {
-    @apply border-success bg-success-light;
-  }
+@utility duo-badge--success {
+  @apply border-success bg-success-light;
+}
 
-  .duo-badge__text {
-    @apply font-poppins-semibold text-xs text-ink;
-  }
+@utility duo-badge__text {
+  @apply font-poppins-semibold text-xs text-ink;
+}
 
-  .duo-progress__track {
-    @apply h-3.5 w-full overflow-hidden rounded-full bg-surface-muted;
-  }
+@utility duo-progress__track {
+  @apply h-3.5 w-full overflow-hidden rounded-full bg-surface-muted;
+}
 
-  .duo-progress__fill {
-    @apply h-full rounded-full bg-success;
-  }
+@utility duo-progress__fill {
+  @apply h-full rounded-full bg-success;
+}
 
-  .duo-heading {
-    @apply font-poppins-bold text-3xl leading-9 text-ink;
-  }
+@utility duo-heading {
+  @apply font-poppins-bold text-3xl leading-9 text-ink;
+}
 
-  .duo-title {
-    @apply font-poppins-bold text-xl leading-7 text-ink;
-  }
+@utility duo-title {
+  @apply font-poppins-bold text-xl leading-7 text-ink;
+}
 
-  .duo-subtitle {
-    @apply font-poppins-semibold text-base leading-6 text-ink-secondary;
-  }
+@utility duo-subtitle {
+  @apply font-poppins-semibold text-base leading-6 text-ink-secondary;
+}
 
-  .duo-body {
-    @apply font-poppins text-sm leading-5 text-ink-muted;
-  }
+@utility duo-body {
+  @apply font-poppins text-sm leading-5 text-ink-muted;
+}
 
-  .duo-caption {
-    @apply font-poppins-medium text-xs leading-4 text-ink-muted;
-  }
+@utility duo-caption {
+  @apply font-poppins-medium text-xs leading-4 text-ink-muted;
 }
