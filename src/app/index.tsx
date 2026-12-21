@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { images } from "@/constants/images";
@@ -22,6 +23,7 @@ export default function Index() {
             <Image
               source={images.streakFire}
               className="h-4 w-4"
+              style={{ width: 16, height: 16 }}
               resizeMode="contain"
             />
             <Text className="duo-badge__text text-primary-dark">7 Day Streak</Text>
@@ -31,6 +33,7 @@ export default function Index() {
             <Image
               source={images.treasure}
               className="h-4 w-4"
+              style={{ width: 16, height: 16 }}
               resizeMode="contain"
             />
             <Text className="duo-badge__text text-secondary-dark">350 XP</Text>
@@ -43,12 +46,13 @@ export default function Index() {
             <Image
               source={images.mascotWelcome}
               className="h-48 w-48"
+              style={{ width: 192, height: 192 }}
               resizeMode="contain"
             />
           </View>
 
           <Text className="duo-heading text-center">
-            Lingua
+            muolingo
           </Text>
           <Text className="duo-body mt-2 max-w-[300px] text-center">
             Bite-sized video, voice, and chat lessons tailored to your daily pace.
@@ -63,6 +67,7 @@ export default function Index() {
                 <Image
                   source={images.earth}
                   className="h-7 w-7"
+                  style={{ width: 28, height: 28 }}
                   resizeMode="contain"
                 />
               </View>
@@ -84,15 +89,17 @@ export default function Index() {
 
         {/* Action buttons */}
         <View className="gap-3">
-          <TouchableOpacity
-            activeOpacity={0.85}
-            className="duo-btn duo-btn--primary"
-            style={shadows.button}
-          >
-            <Text className="duo-btn__label duo-btn__label--inverse">
-              GET STARTED
-            </Text>
-          </TouchableOpacity>
+          <Link href="/onboarding" asChild>
+            <TouchableOpacity
+              activeOpacity={0.85}
+              className="duo-btn duo-btn--primary"
+              style={shadows.button}
+            >
+              <Text className="duo-btn__label duo-btn__label--inverse">
+                GET STARTED
+              </Text>
+            </TouchableOpacity>
+          </Link>
 
           <TouchableOpacity
             activeOpacity={0.85}
