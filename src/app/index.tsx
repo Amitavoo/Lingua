@@ -101,6 +101,18 @@ export default function Index() {
             </TouchableOpacity>
           </Link>
 
+          <Link href="/language-selection" asChild>
+            <TouchableOpacity
+              activeOpacity={0.85}
+              className="duo-btn duo-btn--secondary"
+              style={shadows.button}
+            >
+              <Text className="duo-btn__label duo-btn__label--inverse">
+                CHOOSE LANGUAGE
+              </Text>
+            </TouchableOpacity>
+          </Link>
+
           <TouchableOpacity
             activeOpacity={0.85}
             className="duo-btn duo-btn--outline"
