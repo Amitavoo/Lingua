@@ -1,8 +1,12 @@
+import { Image as ExpoImage } from "expo-image";
 import { Link } from "expo-router";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { styled } from "nativewind";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { images } from "@/constants/images";
 import { colors, shadows, spacing } from "@/theme";
+
+const Image = styled(ExpoImage, { className: "style" });
 
 export default function Index() {
   return (
@@ -23,8 +27,7 @@ export default function Index() {
             <Image
               source={images.streakFire}
               className="h-4 w-4"
-              style={{ width: 16, height: 16 }}
-              resizeMode="contain"
+              contentFit="contain"
             />
             <Text className="duo-badge__text text-primary-dark">7 Day Streak</Text>
           </View>
@@ -33,8 +36,7 @@ export default function Index() {
             <Image
               source={images.treasure}
               className="h-4 w-4"
-              style={{ width: 16, height: 16 }}
-              resizeMode="contain"
+              contentFit="contain"
             />
             <Text className="duo-badge__text text-secondary-dark">350 XP</Text>
           </View>
@@ -46,13 +48,12 @@ export default function Index() {
             <Image
               source={images.mascotWelcome}
               className="h-48 w-48"
-              style={{ width: 192, height: 192 }}
-              resizeMode="contain"
+              contentFit="contain"
             />
           </View>
 
           <Text className="duo-heading text-center">
-            muolingo
+            lingua
           </Text>
           <Text className="duo-body mt-2 max-w-[300px] text-center">
             Bite-sized video, voice, and chat lessons tailored to your daily pace.
@@ -67,8 +68,7 @@ export default function Index() {
                 <Image
                   source={images.earth}
                   className="h-7 w-7"
-                  style={{ width: 28, height: 28 }}
-                  resizeMode="contain"
+                  contentFit="contain"
                 />
               </View>
               <View>
