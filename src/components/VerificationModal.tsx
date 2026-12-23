@@ -1,6 +1,6 @@
-import { useRouter } from "expo-router";
 import { type ComponentRef, useEffect, useRef, useState } from "react";
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -16,6 +16,7 @@ interface VerificationModalProps {
   visible: boolean;
   email: string;
   onClose: () => void;
+  onVerify: (code: string) => Promise<string | null>;
 }
 
 const CODE_LENGTH = 6;
@@ -24,10 +25,12 @@ export function VerificationModal({
   visible,
   email,
   onClose,
+  onVerify,
 }: VerificationModalProps) {
-  const router = useRouter();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [code, setCode] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isVerifying, setIsVerifying] = useState(false);
 
   useEffect(() => {
     if (visible) {
@@ -39,18 +42,31 @@ export function VerificationModal({
   }, [visible]);
 
   const handleClose = () => {
+    if (isVerifying) {
+      return;
+    }
     setCode("");
+    setErrorMessage(null);
     onClose();
   };
 
-  const handleCodeChange = (value: string) => {
+  const handleCodeChange = async (value: string) => {
     const digitsOnly = value.replace(/[^0-9]/g, "").slice(0, CODE_LENGTH);
     setCode(digitsOnly);
+    setErrorMessage(null);
 
-    if (digitsOnly.length === CODE_LENGTH) {
-      setCode("");
-      onClose();
-      router.replace("/");
+    if (digitsOnly.length === CODE_LENGTH && !isVerifying) {
+      setIsVerifying(true);
+      const error = await onVerify(digitsOnly);
+      setIsVerifying(false);
+
+      if (error) {
+        setErrorMessage(error);
+        setCode("");
+      } else {
+        setCode("");
+        onClose();
+      }
     }
   };
 
@@ -84,7 +100,11 @@ export function VerificationModal({
         <View className="duo-card mb-2 p-6" style={shadows.card}>
           <View className="mb-2 flex-row items-center justify-between">
             <Text className="duo-title">Check your email</Text>
-            <TouchableOpacity onPress={handleClose} activeOpacity={0.7}>
+            <TouchableOpacity
+              onPress={handleClose}
+              activeOpacity={0.7}
+              disabled={isVerifying}
+            >
               <Text className="font-poppins-semibold text-sm text-ink-muted">
                 Close
               </Text>
@@ -108,6 +128,7 @@ export function VerificationModal({
             maxLength={CODE_LENGTH}
             textContentType="oneTimeCode"
             autoFocus={visible}
+            editable={!isVerifying}
             caretHidden
             style={{
               position: "absolute",
@@ -119,7 +140,7 @@ export function VerificationModal({
 
           <Pressable
             onPress={() => inputRef.current?.focus()}
-            className="mb-5 flex-row justify-between gap-2"
+            className="mb-4 flex-row justify-between gap-2"
           >
             {Array.from({ length: CODE_LENGTH }).map((_, index) => {
               const digit = code[index] ?? "";
@@ -150,12 +171,26 @@ export function VerificationModal({
             })}
           </Pressable>
 
-          <Text className="duo-caption text-center">
-            Enter all 6 digits to verify automatically
-          </Text>
+          {errorMessage ? (
+            <Text className="mb-3 text-center font-poppins-medium text-xs text-danger">
+              {errorMessage}
+            </Text>
+          ) : null}
+
+          {isVerifying ? (
+            <View className="my-2 flex-row items-center justify-center gap-2">
+              <ActivityIndicator size="small" color={colors.primary} />
+              <Text className="duo-caption">Verifying code...</Text>
+            </View>
+          ) : (
+            <Text className="duo-caption text-center">
+              Enter all 6 digits to verify automatically
+            </Text>
+          )}
 
           <TouchableOpacity
             activeOpacity={0.8}
+            disabled={isVerifying}
             onPress={() => inputRef.current?.focus()}
             style={{
               marginTop: spacing.md,

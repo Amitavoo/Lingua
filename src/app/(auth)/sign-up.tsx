@@ -1,3 +1,4 @@
+import { useSignUp, useSSO } from "@clerk/expo";
 import { Image as ExpoImage } from "expo-image";
 import { Link, useRouter } from "expo-router";
 import { styled } from "nativewind";
@@ -14,15 +15,92 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VerificationModal } from "@/components/VerificationModal";
 import { images } from "@/constants/images";
+import {
+  authenticateWithSSO,
+  getClerkErrorMessage,
+  type SocialStrategy,
+} from "@/lib/clerk";
 import { colors, fontFamilies, radii, shadows, spacing } from "@/theme";
 
 const Image = styled(ExpoImage, { className: "style" });
 
 export default function SignUpScreen() {
   const router = useRouter();
+  const { signUp, fetchStatus } = useSignUp();
+  const { startSSOFlow } = useSSO();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
+
+  const isBusy = fetchStatus === "fetching";
+
+  const handleSignUpPress = async () => {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
+      setErrorMessage("Please enter both your email and password.");
+      return;
+    }
+
+    setErrorMessage(null);
+
+    try {
+      const { error: createError } = await signUp.password({
+        emailAddress: trimmedEmail,
+        password,
+      });
+
+      if (createError) {
+        setErrorMessage(getClerkErrorMessage(createError));
+        return;
+      }
+
+      const { error: sendError } = await signUp.verifications.sendEmailCode();
+      if (sendError) {
+        setErrorMessage(getClerkErrorMessage(sendError));
+        return;
+      }
+
+      setModalVisible(true);
+    } catch (err) {
+      setErrorMessage(getClerkErrorMessage(err));
+    }
+  };
+
+  const handleVerifyCode = async (code: string): Promise<string | null> => {
+    try {
+      const { error } = await signUp.verifications.verifyEmailCode({ code });
+      if (error) {
+        return getClerkErrorMessage(error, "Invalid verification code.");
+      }
+
+      if (signUp.status === "complete") {
+        await signUp.finalize({
+          navigate: async () => {
+            router.replace("/");
+          },
+        });
+        return null;
+      }
+
+      return "Verification incomplete. Please try again.";
+    } catch (err) {
+      return getClerkErrorMessage(err, "Unable to verify code.");
+    }
+  };
+
+  const handleSocialAuth = async (strategy: SocialStrategy) => {
+    setErrorMessage(null);
+    try {
+      const completed = await authenticateWithSSO(startSSOFlow, strategy);
+      if (completed) {
+        router.replace("/");
+      }
+    } catch (err) {
+      setErrorMessage(getClerkErrorMessage(err));
+    }
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
@@ -95,6 +173,7 @@ export default function SignUpScreen() {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
+                editable={!isBusy}
                 style={{
                   backgroundColor: colors.surface,
                   borderWidth: 2,
@@ -118,6 +197,7 @@ export default function SignUpScreen() {
                 placeholderTextColor={colors.inkMuted}
                 secureTextEntry
                 autoCapitalize="none"
+                editable={!isBusy}
                 style={{
                   backgroundColor: colors.surface,
                   borderWidth: 2,
@@ -132,14 +212,21 @@ export default function SignUpScreen() {
               />
             </View>
 
+            {errorMessage ? (
+              <Text className="font-poppins-medium text-xs text-danger">
+                {errorMessage}
+              </Text>
+            ) : null}
+
             <TouchableOpacity
               activeOpacity={0.85}
-              onPress={() => setModalVisible(true)}
+              disabled={isBusy}
+              onPress={handleSignUpPress}
               className="duo-btn duo-btn--primary mt-2"
               style={shadows.button}
             >
               <Text className="duo-btn__label duo-btn__label--inverse">
-                CREATE ACCOUNT
+                {isBusy ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
               </Text>
             </TouchableOpacity>
           </View>
@@ -155,6 +242,8 @@ export default function SignUpScreen() {
             <View className="gap-3">
               <TouchableOpacity
                 activeOpacity={0.85}
+                disabled={isBusy}
+                onPress={() => handleSocialAuth("oauth_google")}
                 className="duo-btn duo-btn--outline"
               >
                 <Text className="duo-btn__label duo-btn__label--ink">
@@ -164,6 +253,8 @@ export default function SignUpScreen() {
 
               <TouchableOpacity
                 activeOpacity={0.85}
+                disabled={isBusy}
+                onPress={() => handleSocialAuth("oauth_apple")}
                 className="duo-btn duo-btn--outline"
               >
                 <Text className="duo-btn__label duo-btn__label--ink">
@@ -191,6 +282,7 @@ export default function SignUpScreen() {
         visible={modalVisible}
         email={email}
         onClose={() => setModalVisible(false)}
+        onVerify={handleVerifyCode}
       />
     </SafeAreaView>
   );
